@@ -6,7 +6,12 @@ const app = express();
 app.use(express.json());
 const PORT = Number(process.env.PORT || 3003);
 
-const cartClient = createClient({ name: 'cart-service', baseURL: process.env.CART_SERVICE_URL || 'http://localhost:3002' });
+const cartClient = createClient({
+  name: 'cart-service',
+  baseURL: process.env.CART_SERVICE_URL || 'http://localhost:3002',
+  timeoutMs: 7500,
+  retries: 0,
+});
 const productClient = createClient({ name: 'product-service', baseURL: process.env.PRODUCT_SERVICE_URL || 'http://localhost:3001' });
 
 const httpError = (status, code, extra = {}) => Object.assign(new Error(code), { status, code, ...extra });
